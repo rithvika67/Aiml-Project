@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Credit Risk Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="page-body">
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>RiskAnalyzer</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="analyze.html"><i class="fas fa-search-dollar"></i> Analyze</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="index.html" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="mobile-menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main class="container page-content fade-in">
+        <section class="welcome-section">
+            <h1 id="welcome-message">Welcome Back, User!</h1>
+            <p>Here's your overview. Ready to analyze new credit data?</p>
+            <a href="analyze.html" class="btn btn-primary">
+                Start Analysis <i class="fas fa-arrow-right"></i>
+            </a>
+        </section>
+
+        <section class="dashboard-cards">
+            <div class="card animated-card">
+                <div class="card-icon" style="background-color: #e0f3e0;">
+                    <i class="fas fa-check-circle" style="color: #4caf50;"></i>
+                </div>
+                <h3>Low-Risk Profiles</h3>
+                <p><strong>1,204</strong> profiles analyzed</p>
+                <span class="card-stat">+5% from last week</span>
+            </div>
+
+            <div class="card animated-card">
+                <div class="card-icon" style="background-color: #fef3e0;">
+                    <i class="fas fa-exclamation-triangle" style="color: #ff9800;"></i>
+                </div>
+                <h3>Medium-Risk Profiles</h3>
+                <p><strong>380</strong> profiles analyzed</p>
+                <span class="card-stat">-2% from last week</span>
+            </div>
+
+            <div class="card animated-card">
+                <div class="card-icon" style="background-color: #fde0e0;">
+                    <i class="fas fa-times-circle" style="color: #f44336;"></i>
+                </div>
+                <h3>High-Risk Profiles</h3>
+                <p><strong>92</strong> profiles analyzed</p>
+                <span class="card-stat">+8% from last week</span>
+            </div>
+        </section>
+    </main>
+
+    <div class="blur-circle circle-1"></div>
+    <div class="blur-circle circle-2"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+/* ---
+Credit Risk Analyzer Stylesheet
+Author: Gemini
+--- */
+
+/* --- 1. Global Setup & Variables --- */
+:root {
+    /* Nude Color Palette */
+    --color-cream: #F3EDE2;     /* Main background */
+    --color-beige: #E8DCC9;    /* Lighter card/accent */
+    --color-sand: #D9C5A3;     /* Accent */
+    --color-tan: #BFA380;       /* Primary button */
+    --color-brown: #82694D;    /* Dark accent, button hover */
+
+    /* Text & Neutrals */
+    --color-text-dark: #4d4336; /* Darker than default black */
+    --color-text-light: #7a7063;
+    --color-white: #ffffff;
+    --color-border: #e0d8cc;
+
+    /* Semantic Colors (Pastel) */
+    --color-green-bg: #d4f0d4;
+    --color-green-fg: #388e3c;
+    --color-yellow-bg: #fff4d2;
+    --color-yellow-fg: #f57c00;
+    --color-red-bg: #fddddd;
+    --color-red-fg: #d32f2f;
+
+    /* Shadows (Soft & Premium) */
+    --shadow-sm: 0 2px 8px rgba(130, 105, 77, 0.08);
+    --shadow-md: 0 5px 15px rgba(130, 105, 77, 0.12);
+    --shadow-lg: 0 10px 30px rgba(130, 105, 77, 0.15);
+
+    /* Fonts */
+    --font-primary: 'Poppins', sans-serif;
+
+    /* Transitions */
+    --transition-fast: all 0.2s ease-out;
+    --transition-slow: all 0.4s ease-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-cream);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-tan);
+    transition: var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-brown);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* --- 2. Animations --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes resultShow {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.result-show-animation {
+    animation: resultShow 0.5s ease-out forwards;
+}
+
+/* --- 3. Reusable Components --- */
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-slow);
+    text-align: center;
+}
+
+.btn i {
+    margin-left: 8px;
+}
+
+.btn-primary {
+    background-color: var(--color-tan);
+    color: var(--color-white);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-brown);
+    color: var(--color-white);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background-color: var(--color-white);
+    color: var(--color-tan);
+    border: 2px solid var(--color-beige);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-beige);
+    color: var(--color-brown);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 15px 35px;
+    font-size: 18px;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.card {
+    background-color: var(--color-white);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    font-family: var(--font-primary);
+    font-size: 16px;
+    border: 2px solid var(--color-beige);
+    border-radius: 10px;
+    background-color: var(--color-cream);
+    color: var(--color-text-dark);
+    transition: var(--transition-fast);
+}
+
+.form-group input::placeholder {
+    color: var(--color-text-light);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-tan);
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(191, 163, 128, 0.3);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-light);
+}
+
+.input-wrapper input {
+    padding-left: 45px;
+}
+
+.error-message {
+    color: #f44336;
+    font-size: 14px;
+    margin-bottom: 15px;
+    display: none; /* Hidden by default */
+}
+
+/* --- 4. Page-Specific Styles --- */
+
+/* Index Page (Hero) */
+.home-body {
+    background-color: var(--color-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 90vh;
+    background-color: var(--color-cream);
+    border-radius: 30px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-brown);
+    display: flex;
+    align-items: center;
+}
+
+.logo i {
+    margin-right: 10px;
+    color: var(--color-tan);
+}
+
+.hero-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--color-text-light);
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+/* Hero background shapes */
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+    z-index: 1;
+}
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background-color: var(--color-beige);
+    bottom: -150px;
+    right: -150px;
+}
+.shape-2 {
+    width: 250px;
+    height: 250px;
+    background-color: var(--color-sand);
+    top: -100px;
+    left: -100px;
+}
+
+/* Login Page */
+.page-body {
+    background-color: var(--color-cream);
+    position: relative;
+    min-height: 100vh;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    z-index: 2;
+}
+
+.login-card .logo {
+    margin-bottom: 30px;
+}
+
+.login-card .logo h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+/* Soft blurred background highlights */
+.blur-circle {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.3;
+    z-index: 0;
+}
+.circle-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--color-sand);
+    top: 10%;
+    left: 10%;
+}
+.circle-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--color-tan);
+    bottom: 10%;
+    right: 10%;
+}
+
+
+/* --- 5. Dashboard & Analyze Pages --- */
+.navbar {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: var(--color-text-light);
+    font-weight: 500;
+    padding: 10px 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a i {
+    margin-right: 8px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-tan);
+    transition: var(--transition-fast);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--color-text-dark);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--color-text-dark);
+}
+
+.page-content {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Dashboard */
+.welcome-section {
+    background-color: var(--color-beige);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-sm);
+}
+
+.welcome-section h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.animated-card {
+    transition: var(--transition-slow);
+}
+
+.animated-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-icon i {
+    font-size: 24px;
+}
+
+.animated-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.animated-card p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin-bottom: 20px;
+}
+
+.card-stat {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-brown);
+}
+
+/* Analyze Page */
+.analysis-container {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.analysis-form-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.analysis-form-card p {
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.results-card {
+    position: sticky;
+    top: 100px; /* (navbar height + padding) */
+}
+
+.results-card h2 {
+    font-size: 1.8rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+/* --- 6. New/Updated Styles --- */
+
+/* Badge Base (from old design) */
+.badge {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+/* Pastel Badge Colors */
+.badge-low {
+    background-color: var(--color-green-bg);
+    color: var(--color-green-fg);
+}
+.badge-medium {
+    background-color: var(--color-yellow-bg);
+    color: var(--color-yellow-fg);
+}
+.badge-high {
+    background-color: var(--color-red-bg);
+    color: var(--color-red-fg);
+}
+
+/* New Result Card Styles */
+.result-classification {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.result-classification i {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+/* Icon Colors */
+.icon-low { color: var(--color-green-fg); }
+.icon-medium { color: var(--color-yellow-fg); }
+.icon-high { color: var(--color-red-fg); }
+
+.result-classification .badge {
+    font-size: 1.5rem;
+    padding: 10px 30px;
+}
+
+.result-classification p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.result-divider {
+    border: none;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 25px 0;
+}
+
+.result-item h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-brown);
+    margin-bottom: 5px;
+}
+
+.result-item p {
+    color: var(--color-text-light);
+    margin-bottom: 15px;
+}
+
+.probability-display {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--color-cream);
+    border-radius: 15px;
+}
+
+.probability-display span {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-brown);
+}
+
+/* About Page Styles */
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 30px;
+}
+
+.about-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    color: var(--color-brown);
+}
+
+.about-title i {
+    margin-right: 12px;
+    font-size: 1.2rem;
+    color: var(--color-tan);
+}
+
+.rules-list, .tech-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+
+.rules-list li, .tech-list li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.rules-list li i {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--color-tan);
+}
+
+.tech-list li strong {
+    color: var(--color-text-dark);
+}
+
+
+/* --- 7. Responsive Design --- */
+
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    .analysis-container {
+        grid-template-columns: 1fr;
+    }
+    .results-card {
+        position: static;
+        margin-top: 30px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide for mobile */
+    }
+    .mobile-menu-toggle {
+        display: block;
+    }
+    .hero-container {
+        min-height: 80vh;
+    }
+    .main-header {
+        padding: 20px;
+    }
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    .btn {
+        padding: 10px 22px;
+        font-size: 15px;
+    }
+    .btn-large {
+        padding: 12px 28px;
+        font-size: 16px;
+    }
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+    .welcome-section h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    .card {
+        padding: 25px;
+    }
+    .login-card {
+        padding: 25px;
+    }
+}
